@@ -47,9 +47,13 @@ HarfBuzz で組版し、FreeType で読み出した各字の輪郭を PDF のパ
 
 ## パッケージを作る
 
+配布用ZIPの作成には 7-Zip を使用します（v1.200 の高圧縮版は Windows 版 26.02 で作成）。`7z` または `7zz` にパスを通してください。Windows では標準のインストール先 `C:\Program Files\7-Zip\7z.exe` も検索します。
+
 ```powershell
 .\.venv\Scripts\python.exe package_fonts.py
 ```
+
+圧縮設定は `-tzip -mx=9 -mm=Deflate -mtc=off -mcu=on` です。作業用コピーの更新日時を固定し、圧縮後に全ファイルを読み戻して元のデータと照合します。通常のZIP形式なので、利用者は7-Zipをインストールせずに展開できます。
 
 検査済みの6ファイルの SHA-256 を確認し、`dist/` に [TTF版](../dist/WapuroGothic-1.200-TTF.zip) と [OTF版](../dist/WapuroGothic-1.200-OTF.zip) を分けて出力します。各ZIPには同じ形式の3書体と利用案内、ライセンスを収録します。[フォントのLICENSE](../LICENSE) は原版のOFL全文を保持していることを確認し、ZIP内では `OFL.txt` として収録します。[ワープロ明朝の補間コードのライセンス](../vendor/LICENSE) は `MIT-irori.txt` です。
 
