@@ -1,0 +1,16 @@
+weight,mode,hint,threshold,ink_dense,black_3x3_dense,horizontal_runs_dense,vertical_runs_dense,ink_sample
+Regular,mono,True,,0.3789,0.6667,2.8377,4.0078,0.2727
+Regular,mono,False,,0.3817,0.9583,2.7274,3.9332,0.2782
+Regular,gray,True,128,0.3704,0.8958,2.7925,3.9427,0.2662
+Regular,gray,False,128,0.3769,1.2917,2.704,3.8455,0.2692
+Regular,gray,False,150,0.3372,0.3958,2.7431,3.8342,0.2428
+Medium,mono,True,,0.4684,6.0417,2.75,3.7899,0.333
+Medium,mono,False,,0.447,8.9375,2.6068,3.7066,0.3308
+Medium,gray,True,128,0.4612,6.625,2.7161,3.7344,0.3271
+Medium,gray,False,128,0.4453,9.9167,2.6033,3.5929,0.3235
+Medium,gray,False,150,0.4076,3.6458,2.6606,3.6675,0.2955
+Bold,mono,True,,0.5453,35.9167,2.6615,3.4531,0.4002
+Bold,mono,False,,0.5363,48.3333,2.454,3.2934,0.3926
+Bold,gray,True,128,0.5446,38.2708,2.579,3.4097,0.3979
+Bold,gray,False,128,0.5346,49.4167,2.4115,3.2387,0.3885
+Bold,gray,False,150,0.4954,26.7708,2.4948,3.4062,0.3649

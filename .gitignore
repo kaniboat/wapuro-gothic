@@ -1,0 +1,25 @@
+# Local development
+/.deps/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+
+# Local projects, upstream checkouts and build outputs
+/archive/
+/WapuroGothicK24/
+/inputs/
+/upstream/
+/work/
+/prototypes/
+/release/
+*.otf
+*.ttf
+*.ttc
+*.zip
+!/dist/WapuroGothic-1.200.zip

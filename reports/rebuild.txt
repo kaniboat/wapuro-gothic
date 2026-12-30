@@ -1,0 +1,4 @@
+Two OTF compilations matched (SHA-256). All glyph charstrings, cmap, GSUB, hmtx, vmtx and VORG matched the previous edition.
+174f609922be76a5dd62c01c5fc622da8d1fc8c1fc03039f05969b21dc2a3794  WapuroGothic-Regular.otf
+2d2ae54035b6314a8931d92c14f9ba183aeec448ff1d81c252d13bb646343fea  WapuroGothic-TateBaikaku.otf
+16c9488288e31675a6e717c576abbbdb1bc26acb48fc40e1682e58debfd44394  WapuroGothic-YokoBaikaku.otf

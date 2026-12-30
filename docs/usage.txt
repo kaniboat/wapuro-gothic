@@ -1,0 +1,19 @@
+ワープロゴシック 1.200  /  Wapuro Gothic
+
+横書きと縦書きに対応した日本語 OpenType フォントです。
+通常版だけでもご利用いただけます。
+
+WapuroGothic-Regular.otf       ワープロゴシック
+WapuroGothic-TateBaikaku.otf   ワープロゴシック 縦倍角（高さ2倍）
+WapuroGothic-YokoBaikaku.otf   ワープロゴシック 横倍角（幅2倍）
+
+Windows では OTF を右クリックして「インストール」を選びます。
+macOS では OTF をダブルクリックし、Font Book で追加します。
+アプリを開き直し、フォント一覧で「ワープロゴシック」を選んでください。
+
+縦組みには OpenType の縦書きに対応したアプリをお使いください。
+縦倍角の横組みでは行の高さを、横倍角の縦組みでは列の幅を広げてください。
+
+フォントの再配布には NOTICE.txt と OFL.txt を同梱してください。
+生成に利用したプログラムのライセンスは MIT-irori.txt に収録しています。
+https://github.com/kaniboat/wapuro-gothic
