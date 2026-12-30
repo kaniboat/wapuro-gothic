@@ -2,7 +2,9 @@
 
 1980年代から90年代初めのワープロ専用機で、文字を大きく印刷したときの表情を再現した日本語ゴシック体です。24ドットの階段状の輪郭を斜めの直線でつなぎました。「あ」のふところや「永」の払いに、角ばった折れが残ります。
 
-**[TTF版をダウンロード](dist/WapuroGothic-1.200-TTF.zip?raw=true)**　｜　**[OTF版をダウンロード](dist/WapuroGothic-1.200-OTF.zip?raw=true)**　｜　[組版見本を見る（A4・3ページ）](output/pdf/WapuroGothic-1.200.pdf)　｜　[利用条件](#利用条件)
+**[TTF版をダウンロード](https://github.com/kaniboat/wapuro-gothic/releases/download/untagged-e2a39e61972dc5db8978/WapuroGothic-1.200-TTF.zip)**　｜　**[OTF版をダウンロード](https://github.com/kaniboat/wapuro-gothic/releases/download/untagged-e2a39e61972dc5db8978/WapuroGothic-1.200-OTF.zip)**　｜　[組版見本を見る（A4・3ページ）](output/pdf/WapuroGothic-1.200.pdf)　｜　[利用条件](#利用条件)
+
+<!-- リリースを公開するときは、上の2つのリンクを公開後の v1.200 の各ZIPのURLに差し替えてください。 -->
 
 どちらのZIPにも **v1.200 の通常版・縦倍角・横倍角** が入っています。TTF版は TrueType、OTF版は CFF 形式です。収録文字・字形・文字送りは共通です。アプリが対応する形式を選び、**同じ書体は片方の形式だけ** インストールしてください。
 
@@ -22,7 +24,7 @@
 
 ## インストール
 
-1. TTF版またはOTF版のZIPをダウンロードし、展開します。GitHubでファイルのページが開いたら「Download raw file」を選びます。
+1. ページ上部のリンクからTTF版またはOTF版のZIPをダウンロードし、展開します。[GitHub Releases](https://github.com/kaniboat/wapuro-gothic/releases) の「Assets」からも各形式のZIPを選べます。
 2. **Windows** では使いたいフォントファイル（.ttf または .otf）を右クリックして「インストール」を選びます。**macOS** ではダブルクリックし、Font Book でインストールします。
 3. アプリを開き直し、フォント一覧で「ワープロゴシック」または「Wapuro Gothic」を検索します。
 
