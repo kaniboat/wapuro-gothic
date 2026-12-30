@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import sys
-import shutil
 import urllib.request
 import zipfile
 
@@ -32,11 +31,8 @@ def inputs():
             file.write_bytes(data)
         if hashlib.sha256(file.read_bytes()).hexdigest()!=sha:
             raise ValueError('Checksum mismatch '+name)
-    for dest in ['prototypes','release']:
-        shutil.copyfile('inputs/OFL.txt',dest+'/OFL.txt')
-        shutil.copyfile('vendor/LICENSE',dest+'/MIT-irori.txt')
-        shutil.copyfile('NOTICE.txt',dest+'/NOTICE.txt')
-    shutil.copyfile('docs/usage.txt','release/使用方法.txt')
+    from package_fonts import sync_notices
+    sync_notices()
 
 
 def main():

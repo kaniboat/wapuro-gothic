@@ -2,7 +2,9 @@
 
 1980年代から90年代初めのワープロ専用機で、文字を大きく印刷したときの表情を再現した日本語ゴシック体です。24ドットの階段状の輪郭を斜めの直線でつなぎました。「あ」のふところや「永」の払いに、角ばった折れが残ります。
 
-**[フォントをダウンロード（v1.200・OTF 3書体・約9 MB）](dist/WapuroGothic-1.200.zip?raw=true)**　｜　[組版見本を見る（A4・3ページ）](output/pdf/WapuroGothic-1.200.pdf)
+**[フォントをダウンロード（v1.200・OTF 3書体・約9 MB）](dist/WapuroGothic-1.200.zip?raw=true)**　｜　[組版見本を見る（A4・3ページ）](output/pdf/WapuroGothic-1.200.pdf)　｜　[利用条件](#利用条件)
+
+フォントは [SIL Open Font License 1.1（OFL）](LICENSE) で配布しています。商用・非商用を問わず利用できます。
 
 ![ワープロゴシックで組んだ「春の星空観察会」。横倍角の見出し、縦倍角の日時と会場、右側に縦書きの案内](proofs/specimen.png)
 
@@ -42,11 +44,26 @@ JIS X 0213:2004 の全11,233区点を収録しています。第1〜第4水準�
 
 [収録文字一覧](reports/glyphs.tsv)　｜　[JIS面区点との照合](reports/jis.tsv)　｜　[検査結果とフォントのSHA-256](reports/checks.json)
 
-## 制作とライセンス
+## 利用条件
+
+通常版・縦倍角・横倍角のフォントと、生成したビットマップ・輪郭データに [OFL 1.1](LICENSE) が適用されます。
+
+| 用途 | 条件 |
+|---|---|
+| 印刷物・ロゴ・画像・動画の制作 | 商用利用できます。作品へのクレジット表記は不要です。作品自体にOFLを適用する必要もありません。 |
+| アプリやゲームへのフォントファイルの同梱 | 有料・無料を問わず可能です。フォントの著作権表示とOFL原文を一緒に配布してください。 |
+| フォントの改変・再配布 | 改変の有無にかかわらず、フォントはOFL 1.1の下で配布し、著作権表示とライセンス原文を保持してください。 |
+| フォント単体での販売 | 改変版を含めて禁止されています。 |
+
+配布用ZIPには [著作権表示](NOTICE.txt) と [ライセンス原文](LICENSE) をそれぞれ `NOTICE.txt` と `OFL.txt` の名前で同梱しています。上の表は要約です。詳しくは原文と [OFL公式FAQ](https://openfontlicense.org/ofl-faq/) をご覧ください。
+
+## 制作と生成コード
 
 [Noto Sans CJK JP Regular 2.004](https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004) を FreeType で白黒のビットマップに変換し、[ワープロ明朝](https://github.com/irori/wapuro-mincho) の補間プログラムで直線だけのアウトラインを作りました。欧文や発音記号などの一部は、パブリックドメインの Jiskan24 で補っています。
 
-- フォントと派生データには [SIL Open Font License 1.1](OFL.txt) が適用されます。フォントを再配布するときは [著作権表示](NOTICE.txt) とライセンス原文を同梱してください。
-- 生成スクリプトは [MITライセンス](LICENSE) です。ワープロ明朝から取り込んだコードには [irori 氏のMITライセンス](vendor/LICENSE) が適用されます。
+MITライセンスの対象は生成コードです。
+
+- 本プロジェクトの `build.py`、`package_fonts.py`、`src/` のスクリプトには [LICENSE-CODE](LICENSE-CODE) が適用されます。
+- ワープロ明朝から取り込んだ `vendor/smoother.py` と `vendor/path.py` には [irori 氏のMITライセンス](vendor/LICENSE) が適用されます。
 
 [字形の設計と検査結果](docs/design.md)　｜　[ソースからのビルド手順](docs/build.md)

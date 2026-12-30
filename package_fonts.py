@@ -2,19 +2,33 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+from shutil import copyfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 VERSION = '1.200'
 BASE = f'WapuroGothic-{VERSION}'
 DIST = Path('dist') / (BASE + '.zip')
 FONTS = [f'WapuroGothic-{s}.otf' for s in ('Regular', 'TateBaikaku', 'YokoBaikaku')]
-NOTICES = ['OFL.txt', 'NOTICE.txt', 'MIT-irori.txt']
-RELEASE = [Path('release') / name for name in FONTS + NOTICES + ['使用方法.txt']]
+NOTICES = {'OFL.txt': 'LICENSE', 'NOTICE.txt': 'NOTICE.txt', 'MIT-irori.txt': 'vendor/LICENSE'}
+RELEASE = [Path('release') / name for name in [*FONTS, *NOTICES, '使用方法.txt']]
+
+
+def sync_notices():
+    """Refresh the documents even when packaging existing OTFs without a new build."""
+    original = Path('inputs/OFL.txt').read_bytes()
+    expected = json.loads(Path('inputs.lock.json').read_text('utf8'))['OFL.txt']
+    if sha256(original).hexdigest() != expected or not Path('LICENSE').read_bytes().endswith(original):
+        raise ValueError('LICENSE must retain the original Noto OFL 1.1 text')
+    for dest in [Path('prototypes'), Path('release')]:
+        dest.mkdir(exist_ok=True)
+        for name, source in NOTICES.items():
+            copyfile(source, dest / name)
+    copyfile('docs/usage.txt', 'release/使用方法.txt')
 
 
 def development_files():
     for name in ['build.py', 'package_fonts.py', 'inputs.lock.json', 'README.md',
-                 'LICENSE', 'OFL.txt', 'NOTICE.txt', 'settings.json', 'requirements.txt',
+                 'LICENSE', 'LICENSE-CODE', 'NOTICE.txt', 'settings.json', 'requirements.txt',
                  'requirements-specimen.txt', 'vendor/LICENSE', 'vendor/jiskan24-2003-1.bdf']:
         yield Path(name)
     for name in json.loads(Path('inputs.lock.json').read_text('utf8')):
@@ -30,6 +44,7 @@ def development_files():
 
 
 def package(dev=False):
+    sync_notices()
     base = BASE + ('-Development' if dev else '')
     output = Path(base + '.zip') if dev else DIST
     output.parent.mkdir(exist_ok=True)

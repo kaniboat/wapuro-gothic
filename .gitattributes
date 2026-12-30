@@ -7,4 +7,4 @@
 vendor/** text eol=lf linguist-vendored
 reports/** linguist-generated
 dist/** linguist-generated
-OFL.txt -text
+LICENSE -text

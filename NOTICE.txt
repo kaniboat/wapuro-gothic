@@ -1,7 +1,7 @@
 ワープロゴシック / Wapuro Gothic 1.200
 
 Font software (OTF, bitmap and contour data)
-SIL Open Font License 1.1 — see OFL.txt
+SIL Open Font License 1.1 — see LICENSE in the repository or OFL.txt in the font ZIP.
 Based on Noto Sans CJK JP 2.004
 © 2014-2021 Adobe (http://www.adobe.com/).
 https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004
@@ -9,7 +9,8 @@ https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004
 Noto Sans CJK JP を24ドットに変換し、角を直線で補間して
 新しい字形とメトリクスを生成しました。Google の公式製品ではありません。
 Noto is a trademark of Google Inc.
-配布する際は著作権表示と OFL.txt を同梱してください。
+フォントの再配布時には著作権表示とOFL原文を保持してください。
+OFL原文はリポジトリの LICENSE と配布用ZIPの OFL.txt に収録しています。
 
 Supplemental symbols and phonetic characters
 Jiskan24, jiskan24-2003-1.bdf (public domain)
@@ -17,7 +18,12 @@ from Japanese Industrial Standard, JIS X 9052-1983
 "24-dots Matrix Character Patterns for Dot Printer"
 https://github.com/irori/wapuro-mincho/tree/506c789929b3a56902995bf8c9a98ef258d90697/bdf
 
-Outline generation
+Project scripts (build.py, package_fonts.py and src/*.py)
+Copyright (c) 2026 Wapuro Gothic contributors
+MIT License — see LICENSE-CODE in the repository.
+https://github.com/kaniboat/wapuro-gothic
+
+Third-party outline generation code only
 Wapuro Mincho, src/smoother.py and src/path.py
 Copyright (c) 2018 irori <irorin@gmail.com>
 MIT License — see MIT-irori.txt or vendor/LICENSE
