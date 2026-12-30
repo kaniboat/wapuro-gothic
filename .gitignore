@@ -22,4 +22,5 @@ Thumbs.db
 *.ttf
 *.ttc
 *.zip
-!/dist/WapuroGothic-1.200.zip
+!/dist/WapuroGothic-1.200-OTF.zip
+!/dist/WapuroGothic-1.200-TTF.zip

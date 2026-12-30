@@ -27,7 +27,7 @@ macOS などでは Python の実行ファイルを `.venv/bin/python` に読み�
 | `fetch` | 原版の取得と照合、ライセンスと利用案内の複写 | `inputs/`、`release/` |
 | `raster` | 日本語字形の選択、1ビット化 | `work/bitmap.json`、`work/bitmap.jsonl.gz` |
 | `trace` | 斜め補間、輪郭の整理 | `work/bitmap.paths.gz` |
-| `font` | 通常版、縦倍角、横倍角の生成 | `release/*.otf` |
+| `font` | 通常版、縦倍角、横倍角を両形式で生成 | `release/*.otf`、`release/*.ttf` |
 | `proof` | 3ウェイトの試作と比較画像 | `prototypes/`、`proofs/` |
 | `verify` | 全グリフの読み戻し、JIS照合、輪郭とメトリクスの検査 | `reports/` |
 | `windows` | GDI でのメモリ内読み込みと描画（Windows のみ） | `reports/windows.json` |
@@ -36,7 +36,7 @@ macOS などでは Python の実行ファイルを `.venv/bin/python` に読み�
 
 ## 組版見本を作る
 
-3書体を生成後、追加パッケージと Poppler の `pdftoppm` を用意します。`pdftoppm` にパスが通った状態で次を実行してください。
+組版見本はOTF版3書体から作成します。フォントの生成後、追加パッケージと Poppler の `pdftoppm` を用意します。`pdftoppm` にパスが通った状態で次を実行してください。
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-specimen.txt
@@ -51,7 +51,7 @@ HarfBuzz で組版し、FreeType で読み出した各字の輪郭を PDF のパ
 .\.venv\Scripts\python.exe package_fonts.py
 ```
 
-検査済みの3書体の SHA-256 を確認し、`dist/` に配布用ZIPを作ります。パッケージ作成時にも利用案内とライセンスを複写します。[フォントのLICENSE](../LICENSE) は原版のOFL全文を保持していることを確認し、ZIP内では `OFL.txt` として収録します。[ワープロ明朝の補間コードのライセンス](../vendor/LICENSE) は `MIT-irori.txt` です。
+検査済みの6ファイルの SHA-256 を確認し、`dist/` に [TTF版](../dist/WapuroGothic-1.200-TTF.zip) と [OTF版](../dist/WapuroGothic-1.200-OTF.zip) を分けて出力します。各ZIPには同じ形式の3書体と利用案内、ライセンスを収録します。[フォントのLICENSE](../LICENSE) は原版のOFL全文を保持していることを確認し、ZIP内では `OFL.txt` として収録します。[ワープロ明朝の補間コードのライセンス](../vendor/LICENSE) は `MIT-irori.txt` です。
 
 ルートの開発用ZIPは原版、試作、ソース、[生成スクリプトのライセンス](../LICENSE-CODE)、中間ファイルを含むローカル用です。Gitには含めません。別の版を作成するときは、フォント内部のバージョン、配布ファイル名、READMEのリンク、検査結果を合わせて更新してください。
 

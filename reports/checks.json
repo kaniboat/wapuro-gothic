@@ -76,5 +76,83 @@
       "diagonals": 796077
     },
     "errors": 0
+  },
+  {
+    "file": "WapuroGothic-Regular.ttf",
+    "sha256": "b78a1e67f565b92c32d4dd6a40fad93ae8b3425088459cfba09cabf45c824569",
+    "glyphs": 45369,
+    "unicode": 44973,
+    "inked": 45360,
+    "vert": 370,
+    "ccmp": 25,
+    "jis_pass": {
+      "0": 1183,
+      "1": 2965,
+      "2": 3390,
+      "3": 1259,
+      "4": 2436
+    },
+    "jis_missing": 0,
+    "input_missing": 0,
+    "mincho_missing": 0,
+    "distinct_jis_kanji_bitmaps": 10050,
+    "checks": {
+      "contours": 247351,
+      "points": 3532040,
+      "diagonals": 796077
+    },
+    "errors": 0
+  },
+  {
+    "file": "WapuroGothic-TateBaikaku.ttf",
+    "sha256": "fb3a0aa9b51ee9fde34665dc166a5ef6d3856ae05c9be7b8e94f76b130aa6ce6",
+    "glyphs": 45369,
+    "unicode": 44973,
+    "inked": 45360,
+    "vert": 370,
+    "ccmp": 25,
+    "jis_pass": {
+      "0": 1183,
+      "1": 2965,
+      "2": 3390,
+      "3": 1259,
+      "4": 2436
+    },
+    "jis_missing": 0,
+    "input_missing": 0,
+    "mincho_missing": 0,
+    "distinct_jis_kanji_bitmaps": 10050,
+    "checks": {
+      "contours": 247351,
+      "points": 3532040,
+      "diagonals": 796077
+    },
+    "errors": 0
+  },
+  {
+    "file": "WapuroGothic-YokoBaikaku.ttf",
+    "sha256": "6feca6f15994ccc119f6e43a5ca5e8c7e60061ef6c46083923724c7e9cc3073f",
+    "glyphs": 45369,
+    "unicode": 44973,
+    "inked": 45360,
+    "vert": 370,
+    "ccmp": 25,
+    "jis_pass": {
+      "0": 1183,
+      "1": 2965,
+      "2": 3390,
+      "3": 1259,
+      "4": 2436
+    },
+    "jis_missing": 0,
+    "input_missing": 0,
+    "mincho_missing": 0,
+    "distinct_jis_kanji_bitmaps": 10050,
+    "checks": {
+      "contours": 247351,
+      "points": 3532040,
+      "diagonals": 796077
+    },
+    "errors": 0
   }
 ]

@@ -1,4 +1,7 @@
-Two OTF compilations matched (SHA-256). All glyph charstrings, cmap, GSUB, hmtx, vmtx and VORG matched the previous edition.
+Two compilations from the same contours matched (SHA-256). The three OTF files also match the previous OTF-only package.
 174f609922be76a5dd62c01c5fc622da8d1fc8c1fc03039f05969b21dc2a3794  WapuroGothic-Regular.otf
 2d2ae54035b6314a8931d92c14f9ba183aeec448ff1d81c252d13bb646343fea  WapuroGothic-TateBaikaku.otf
 16c9488288e31675a6e717c576abbbdb1bc26acb48fc40e1682e58debfd44394  WapuroGothic-YokoBaikaku.otf
+b78a1e67f565b92c32d4dd6a40fad93ae8b3425088459cfba09cabf45c824569  WapuroGothic-Regular.ttf
+fb3a0aa9b51ee9fde34665dc166a5ef6d3856ae05c9be7b8e94f76b130aa6ce6  WapuroGothic-TateBaikaku.ttf
+6feca6f15994ccc119f6e43a5ca5e8c7e60061ef6c46083923724c7e9cc3073f  WapuroGothic-YokoBaikaku.ttf

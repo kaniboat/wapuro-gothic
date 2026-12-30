@@ -1,6 +1,6 @@
 ワープロゴシック / Wapuro Gothic 1.200
 
-Font software (OTF, bitmap and contour data)
+Font software (OTF, TTF, bitmap and contour data)
 SIL Open Font License 1.1 — see LICENSE in the repository or OFL.txt in the font ZIP.
 Based on Noto Sans CJK JP 2.004
 © 2014-2021 Adobe (http://www.adobe.com/).

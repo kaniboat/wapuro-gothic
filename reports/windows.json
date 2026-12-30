@@ -1,5 +1,6 @@
 [
   {
+    "file": "WapuroGothic-Regular.otf",
     "font": "ワープロゴシック",
     "text": "あ永議鬱「」ー。ＡA0ｱ",
     "width": 504,
@@ -20,6 +21,7 @@
     ]
   },
   {
+    "file": "WapuroGothic-TateBaikaku.otf",
     "font": "ワープロゴシック 縦倍角",
     "text": "あ永議鬱「」ー。ＡA0ｱ",
     "width": 504,
@@ -40,6 +42,70 @@
     ]
   },
   {
+    "file": "WapuroGothic-YokoBaikaku.otf",
+    "font": "ワープロゴシック 横倍角",
+    "text": "あ永議鬱「」ー。ＡA0ｱ",
+    "width": 1008,
+    "height": 65,
+    "gids": [
+      2004,
+      17546,
+      25538,
+      29571,
+      1930,
+      1932,
+      2369,
+      1914,
+      42536,
+      34,
+      17,
+      42625
+    ]
+  },
+  {
+    "file": "WapuroGothic-Regular.ttf",
+    "font": "ワープロゴシック",
+    "text": "あ永議鬱「」ー。ＡA0ｱ",
+    "width": 504,
+    "height": 65,
+    "gids": [
+      2004,
+      17546,
+      25538,
+      29571,
+      1930,
+      1932,
+      2369,
+      1914,
+      42536,
+      34,
+      17,
+      42625
+    ]
+  },
+  {
+    "file": "WapuroGothic-TateBaikaku.ttf",
+    "font": "ワープロゴシック 縦倍角",
+    "text": "あ永議鬱「」ー。ＡA0ｱ",
+    "width": 504,
+    "height": 129,
+    "gids": [
+      2004,
+      17546,
+      25538,
+      29571,
+      1930,
+      1932,
+      2369,
+      1914,
+      42536,
+      34,
+      17,
+      42625
+    ]
+  },
+  {
+    "file": "WapuroGothic-YokoBaikaku.ttf",
     "font": "ワープロゴシック 横倍角",
     "text": "あ永議鬱「」ー。ＡA0ｱ",
     "width": 1008,

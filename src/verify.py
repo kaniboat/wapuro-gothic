@@ -34,15 +34,26 @@ def save(name,header,rows):
         w.writerows(rows)
 
 
-def verify_one(style):
+def verify_one(style, ext):
     en,ja,sx,sy=style
-    path=Path('release/WapuroGothic-'+(en or 'Regular')+'.otf')
+    path=Path('release/WapuroGothic-'+(en or 'Regular')+'.'+ext)
+    ttf=ext=='ttf'
+    inventory_source=not en and not ttf
     data=json.loads(Path('work/bitmap.json').read_text('utf8'))
     src=TTFont(data['input'].format(weight=data['weight'])).getBestCmap()
     mc=TTFont('inputs/wapuro-mincho.ttf').getBestCmap()
     f=TTFont(path,checkChecksums=2)
     face=ft.Face(str(path))
     font=hb.Font(hb.Face(path.read_bytes()))
+    if ttf:
+        assert {'glyf','loca'} <= set(f.keys()) and 'CFF ' not in f
+        otf_path=path.with_suffix('.otf')
+        reference=hb.Font(hb.Face(otf_path.read_bytes()))
+        with TTFont(otf_path) as other:
+            for tag in ['cmap','GSUB','hmtx','name','OS/2','hhea','vhea']:
+                assert f.reader[tag]==other.reader[tag], (path,tag)
+    else:
+        assert 'CFF ' in f and 'glyf' not in f
     cmap=f.getBestCmap()
     n=data['size']
     face.set_pixel_sizes(0,n)
@@ -64,7 +75,7 @@ def verify_one(style):
             s=meta['text']
             if s in kanji and not g.endswith('.vert'):
                 bitmap_keys.setdefault(meta['bits'],[]).append(s)
-            if not en:
+            if inventory_source:
                 inventory.append([i,g,codes(s),s,meta['source'],meta['glyph'],w,f['hmtx'][g][0],f['vmtx'][g][0]])
             origins[g]=meta['source']
             def error(msg):
@@ -74,8 +85,17 @@ def verify_one(style):
             face.load_glyph(i,ft.FT_LOAD_NO_SCALE)
             ol=face.glyph.outline
             points=ol.points
-            expected=[(x*sx,y*sy) for r in rings for x,y in r]
-            if points!=expected or any(t&3!=1 for t in ol.tags):
+            if ttf:
+                if (font.get_glyph_v_origin(i)!=reference.get_glyph_v_origin(i) or
+                        font.get_glyph_v_advance(i)!=reference.get_glyph_v_advance(i)):
+                    error('vertical metrics differ from OTF')
+                rings=[r[:1]+r[:0:-1] for r in rings]
+            expected=[]
+            ends=[]
+            for r in rings:
+                expected.extend((x*sx,y*sy) for x,y in r)
+                ends.append(len(expected)-1)
+            if points!=expected or ol.contours!=ends or any(t&3!=1 for t in ol.tags):
                 error('unexpected outline')
             if aw!=w*40*sx or face.glyph.advance.x!=aw or (g not in ['uni3031','uni3032','uni2E3A.vert','uni2E3B.vert'] and ah!=n*40*sy):
                 error('metrics')
@@ -85,7 +105,7 @@ def verify_one(style):
                 if (0x3041<=cp<=0x3096 or 0x30a0<=cp<=0x30ff or 0x4e00<=cp<=0x9fff or 0xff01<=cp<=0xff60) and w!=n:
                     error('full width')
             if rings:
-                if not en:
+                if inventory_source:
                     if not MultiLineString([r+[r[0]] for r in rings]).is_simple:
                         error('crossing or contact')
                     if any(collinear(r[k-2],r[k-1],r[k]) for r in rings for k in range(len(r))):
@@ -124,7 +144,7 @@ def verify_one(style):
         if ok: levels[l]+=1
         else: missing.append(rec)
     assert len(table)==11233
-    if not en:
+    if inventory_source:
         save('glyphs',['gid','name','unicode','text','source','input_glyph','dots','h_advance','v_advance'],inventory)
         header=['jis','level','unicode','text','input_cmap','output','source','status']
         save('jis',header,table)
@@ -143,7 +163,8 @@ def verify_one(style):
 
 def verify():
     with ProcessPoolExecutor(3) as pool:
-        results=list(pool.map(verify_one,STYLES))
+        jobs=[pool.submit(verify_one,style,ext) for ext in ('otf','ttf') for style in STYLES]
+        results=[job.result() for job in jobs]
     Path('reports/checks.json').write_text(json.dumps([r for r,i in results],indent=2),'utf8')
     save('issues',['file','glyph','unicode','text','issue'],[x for r,i in results for x in i])
     if any(i or r['jis_missing'] for r,i in results):

@@ -26,8 +26,8 @@ getids=api('GetGlyphIndicesW',wt.DWORD,H,wt.LPCWSTR,ct.c_int,ct.POINTER(wt.WORD)
 draw=api('TextOutW',wt.BOOL,H,ct.c_int,ct.c_int,wt.LPCWSTR,ct.c_int)
 
 
-def check(en,ja,sx,sy):
-    path=Path('release/WapuroGothic-'+(en or 'Regular')+'.otf')
+def check(en,ja,sx,sy,ext):
+    path=Path('release/WapuroGothic-'+(en or 'Regular')+'.'+ext)
     data=path.read_bytes()
     family=('ワープロゴシック '+ja).rstrip()
     count=wt.DWORD()
@@ -46,7 +46,7 @@ def check(en,ja,sx,sy):
         size=wt.SIZE()
         assert getsize(device,s,len(s),ct.byref(size))
         assert draw(device,0,0,s,len(s))
-        result=dict(font=face.value,text=s,width=size.cx,height=size.cy,gids=list(ids))
+        result=dict(file=path.name,font=face.value,text=s,width=size.cx,height=size.cy,gids=list(ids))
         print(result)
         assert face.value in [family,('Wapuro Gothic '+en).rstrip()]
         assert 65535 not in ids and size.cx==504*sx
@@ -59,4 +59,5 @@ def check(en,ja,sx,sy):
 
 
 if __name__=='__main__':
-    Path('reports/windows.json').write_text(json.dumps([check(*s) for s in STYLES],ensure_ascii=False,indent=2),'utf8')
+    results=[check(*s,ext) for ext in ('otf','ttf') for s in STYLES]
+    Path('reports/windows.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),'utf8')
